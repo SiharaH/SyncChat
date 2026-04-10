@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "861107434182",
+    "project_id": "syncchat-a6085",
+    "storage_bucket": "syncchat-a6085.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:861107434182:android:8b164a06e26ebe317d5dc7",
+        "android_client_info": {
+          "package_name": "com.example.syncchat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7KTN9Pf7qjRPdbNdVSbKr1wbNiVTEctM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
