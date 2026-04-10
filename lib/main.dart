@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:syncchat/auth/login_or_register.dart';
+import 'package:syncchat/auth/auth_gate.dart';
 import 'package:syncchat/themes/light_mode.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginOrRegister(),
+      home: const AuthGate(),
       theme: lightMode,
     );
   }

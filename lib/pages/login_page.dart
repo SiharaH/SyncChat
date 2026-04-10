@@ -1,26 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:syncchat/auth/auth_service.dart';
 import 'package:syncchat/components/my_textfield.dart';
 import 'package:syncchat/components/my_button.dart';
 
 class LoginPage extends StatelessWidget {
 
   // email & pw text controllers
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _pwController = TextEditingController();
 
   //tap to show register page
   final void Function()? onTap;
   LoginPage({super.key, required this.onTap});
 
   //login method
-  void login() {
-    //login logic
+  void login(BuildContext context) async {
+    final authService = AuthService();
+    try {
+      await authService.signInWithEmailPassword(
+        _emailController.text,
+        _pwController.text,
+      );
+    } catch (e) {
+      showDialog(context: context, builder: (context) => AlertDialog(
+        title: const Text("Login Failed"),
+        content: Text(e.toString()),
+      ));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -50,14 +62,14 @@ class LoginPage extends StatelessWidget {
             //email textfield
             MyTextField(
               hintText: "Email",
-              controller: emailController,
+              controller: _emailController,
             ),
             const SizedBox(height: 10),
 
             //password textfield
             MyTextField(
               hintText: "Password",
-              controller: passwordController,
+              controller: _pwController,
             ),
 
             const SizedBox(height: 25),
@@ -65,7 +77,7 @@ class LoginPage extends StatelessWidget {
             //login button
             MyButton(
               text: "Log In",
-              onTap: login,
+              onTap: () => login(context),
             ),
             const SizedBox(height: 50), 
 
