@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:syncchat/components/my_button.dart';
 import 'package:syncchat/components/my_textfield.dart';
+import 'package:syncchat/services/auth/auth_service.dart';
 
 class RegisterPage extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
@@ -12,8 +13,33 @@ class RegisterPage extends StatelessWidget {
 
   RegisterPage({super.key, required this.onTap});
 
-  void register() {
-    //register logic
+  void register( BuildContext context) {
+    //get auth service
+    final _auth = AuthService();
+
+    _auth.signUpWithEmailPassword(
+      emailController.text,
+      passwordController.text,
+    );
+    // if password match => create user
+    if (passwordController.text == confirmPasswordController.text) {
+      try {
+        _auth.signUpWithEmailPassword(
+          emailController.text,
+          passwordController.text,
+        );
+      } catch (e) {
+        showDialog(context: context, 
+          builder: (context) => AlertDialog(
+            title: Text(e.toString()),
+          ));
+      }
+    }else {
+      showDialog(context: context, 
+        builder: (context) => AlertDialog(
+          title: Text("Password do not match"),
+        ));
+    }
   }
 
   @override
@@ -71,7 +97,7 @@ class RegisterPage extends StatelessWidget {
             //register button
             MyButton(
               text: "Register",
-              onTap: register,
+              onTap: () => register(context),
             ),
             const SizedBox(height: 50), 
 

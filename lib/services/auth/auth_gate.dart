@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:syncchat/auth/login_or_register.dart';
+import 'package:syncchat/services/auth/login_or_register.dart';
 import 'package:syncchat/pages/home_page.dart';
 
 

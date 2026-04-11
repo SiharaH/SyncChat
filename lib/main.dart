@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:syncchat/auth/auth_gate.dart';
+import 'package:syncchat/services/auth/auth_gate.dart';
 import 'package:syncchat/themes/light_mode.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';

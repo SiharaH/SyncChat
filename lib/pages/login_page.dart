@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:syncchat/auth/auth_service.dart';
+import 'package:syncchat/services/auth/auth_service.dart';
 import 'package:syncchat/components/my_textfield.dart';
 import 'package:syncchat/components/my_button.dart';
 

@@ -16,8 +16,8 @@ class AuthService {
     }
   }
 
-  // Register with email and password
-  Future<UserCredential> registerWithEmailPassword(String email, String password) async {
+  // signup with email and password
+  Future<UserCredential> signUpWithEmailPassword(String email, String password) async {
     try {
       UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
         email: email,
@@ -31,7 +31,7 @@ class AuthService {
 
   // Sign out
   Future<void> signOut() async {
-    await _auth.signOut();
+    return await _auth.signOut();
   }
 
   // Get current user
