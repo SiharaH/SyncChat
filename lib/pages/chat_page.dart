@@ -5,12 +5,17 @@ import 'package:syncchat/components/my_textfield.dart';
 import 'package:syncchat/services/auth/auth_service.dart';
 import 'package:syncchat/services/chat/chat_service.dart';
 
-class ChatPage extends StatelessWidget {
+class ChatPage extends StatefulWidget {
   final String receiverEmail;
   final String receiverId;
 
   ChatPage({super.key, required this.receiverEmail, required this.receiverId});
 
+  @override
+  State<ChatPage> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
   //text conroller
   final TextEditingController _messageController = TextEditingController();
 
@@ -18,21 +23,51 @@ class ChatPage extends StatelessWidget {
   final ChatService chatService = ChatService();
   final AuthService authService = AuthService();
 
+  //for textfield focus
+  FocusNode myFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    myFocusNode.addListener(() {
+      if (myFocusNode.hasFocus) {
+        // Scroll to the bottom when the text field is focused
+        Future.delayed(const Duration(milliseconds: 500), () => scrollDown());
+      }
+    });
+
+    //wait a bit and then scroll to bottom to show latest messages
+    Future.delayed(const Duration(seconds: 1), () => scrollDown());
+  }
+
+  @override
+  void dispose() {
+    myFocusNode.dispose();
+    _messageController.dispose();
+    super.dispose();
+  }
+
+  //scroll controller
+  final ScrollController _scrollController = ScrollController();
+  void scrollDown() { 
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(seconds: 1),
+        curve: Curves.fastOutSlowIn,
+      );
+  }
+
+
   //send message
   void sendMessage() async {
     if (_messageController.text.isNotEmpty) {
       //send the message
-      await chatService.sendMessage(receiverId, _messageController.text);
-    }
+      await chatService.sendMessage(widget.receiverId, _messageController.text);
 
-    //clear text field
+      //clear text field
     _messageController.clear();
-
-    // //send message using chat service
-    // chatService.sendMessage(
-    //   receiverId: receiverId,
-    //   message: messageText,
-    // );
+    }
+    scrollDown();
   }
 
   @override
@@ -40,7 +75,7 @@ class ChatPage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
-        title: Text(receiverEmail),
+        title: Text(widget.receiverEmail),
         backgroundColor: Colors.transparent,
         foregroundColor: Colors.grey,
         elevation: 0,),
@@ -60,7 +95,7 @@ class ChatPage extends StatelessWidget {
   Widget _buildMessagesList() {
     String senderId = authService.getCurrentUser()!.uid;
     return StreamBuilder(
-      stream: chatService.getMessages(receiverId, senderId),
+      stream: chatService.getMessages(widget.receiverId, senderId),
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return const Text("Error loading messages");
@@ -73,6 +108,7 @@ class ChatPage extends StatelessWidget {
 
         //return list view
         return ListView(
+          controller: _scrollController,
           children: snapshot.data!.docs
               .map((doc) => _buildMessageItem(doc))
               .toList(),
@@ -114,6 +150,7 @@ class ChatPage extends StatelessWidget {
             child: MyTextField(
               controller: _messageController,
               hintText: "Enter a message...",
+              focusNode: myFocusNode,
             ),
           ),
 

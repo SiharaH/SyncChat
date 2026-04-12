@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:syncchat/themes/theme_provider.dart';
 
 class ChatBubble extends StatelessWidget {
   final String message;
@@ -11,10 +13,12 @@ class ChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // light vs dark mode
+    bool isDarkMode = Provider.of<ThemeProvider>(context, listen: false).isDarkMode;
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 25),
       decoration: BoxDecoration(
-        color: isCurrentUser ? Colors.purple.shade300 : Colors.grey.shade300,
+        color: isCurrentUser ? Colors.purple.shade300 : (isDarkMode ? Colors.grey.shade800 : Colors.grey.shade200),
         borderRadius: BorderRadius.only(
           topLeft: const Radius.circular(24),
           topRight: const Radius.circular(24),
